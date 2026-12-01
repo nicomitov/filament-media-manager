@@ -111,23 +111,23 @@ class MediaManager extends Page implements HasActions, HasForms
 
     protected function getHeaderActions(): array
     {
-        $versionInfo = $this->getVersionInfo();
-        $version = $versionInfo['version'];
-        $hasUpdate = $versionInfo['hasUpdate'];
+        // $versionInfo = $this->getVersionInfo();
+        // $version = $versionInfo['version'];
+        // $hasUpdate = $versionInfo['hasUpdate'];
 
         return [
-            Action::make('version')
-                ->label($hasUpdate
-                ? __('media-manager::media-manager.messages.update_available', ['version' => $versionInfo['latestVersion']])
-                : $version)
-                ->icon($hasUpdate ? 'heroicon-m-arrow-path' : null)
-                ->url('https://github.com/slimani-dev/filament-media-manager/releases', true)
-                ->link()
-                ->size(Size::ExtraSmall)
-                ->color($hasUpdate ? Color::Red : Color::Gray)
-                ->tooltip($hasUpdate
-                ? __('media-manager::media-manager.messages.current_version', ['version' => $version])
-                : __('media-manager::media-manager.messages.up_to_date')),
+        //     Action::make('version')
+        //         ->label($hasUpdate
+        //         ? __('media-manager::media-manager.messages.update_available', ['version' => $versionInfo['latestVersion']])
+        //         : $version)
+        //         ->icon($hasUpdate ? 'heroicon-m-arrow-path' : null)
+        //         ->url('https://github.com/slimani-dev/filament-media-manager/releases', true)
+        //         ->link()
+        //         ->size(Size::ExtraSmall)
+        //         ->color($hasUpdate ? Color::Red : Color::Gray)
+        //         ->tooltip($hasUpdate
+        //         ? __('media-manager::media-manager.messages.current_version', ['version' => $version])
+        //         : __('media-manager::media-manager.messages.up_to_date')),
 
             ActionGroup::make([
                 Action::make('regenerate_conversions')

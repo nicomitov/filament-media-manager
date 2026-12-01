@@ -530,6 +530,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                             ->extraAttributes([
                                 'class' => 'flex h-full no-negative-header-margin',
                             ])
+                            ->compact() //koko
                             ->columnSpan(['lg' => 1])
                             ->visible(fn () => $this->showDetails)
                             ->schema([
@@ -559,7 +560,9 @@ class MediaBrowser extends Component implements HasActions, HasForms
                                                     return TextEntry::make('item_'.$itemKey)
                                                         ->hiddenLabel()
                                                         ->badge()
-                                                        ->state($item->name)
+                                                        // ->state($item->name)
+                                                        ->state(\Str::limit($item->name, 20)) // koko
+                                                        ->tooltip(fn () => mb_strlen($item->name) > 20 ? $item->name : null) // koko
                                                         ->icon($item instanceof ($this->getFolderModel()) ? 'heroicon-m-folder' : 'heroicon-m-document')
                                                         ->iconColor($item instanceof ($this->getFolderModel()) ? 'amber' : 'gray')
                                                         ->belowContent(function () use ($item) {
@@ -1162,6 +1165,7 @@ class MediaBrowser extends Component implements HasActions, HasForms
                 ->label(__('media-manager::media-manager.details.public_url'))
                 ->state($file->getUrl())
                 ->copyable()
+                ->copyableState($file->getUrl()) //koko
                 ->limit(30)
                 ->hintActions([
                     Action::make('locate')
